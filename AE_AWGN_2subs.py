@@ -558,6 +558,7 @@ s1_test_ser = []
 s2_test_ser = []
 s_test_ser = []
 
+autoencoder = torch.load(PATH)
 autoencoder = autoencoder.to(device)
 autoencoder.eval()
 # Start testing
