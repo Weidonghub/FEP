@@ -24,6 +24,8 @@ HPCC = 1
 # AE2: set to 1 to save in model2, 0 model
 AE2 = 0
 # Use custom EDPCE loss
+# 1 = EDPCE. Keep both nn.Softmax(dim=-1) layers
+# 0 = CE. Comment out both nn.Softmax(dim=-1) layers
 use_custom_CE = 1
 # Number of bits in each subsequence
 k1 = 2
@@ -292,14 +294,14 @@ class Autoencoder(nn.Module):
             nn.ReLU(),
             nn.Linear(num_channels_s1, 2 ** k1),
 
-            nn.Softmax(dim=-1)
+            nn.Softmax(dim=-1)  # Keep for EDPCE (use_custom_CE = 1). Comment out for CE (use_custom_CE = 0).
         )
         self.s2_decoded = nn.Sequential(
             nn.Linear(num_channels_s1 + num_channels_s2, num_channels_s2),
             nn.ReLU(),
             nn.Linear(num_channels_s2, 2 ** k2),
 
-            nn.Softmax(dim=-1)
+            nn.Softmax(dim=-1)  # Keep for EDPCE (use_custom_CE = 1). Comment out for CE (use_custom_CE = 0).
         )
 
     def forward(self, x, n_sigma):
